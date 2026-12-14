@@ -5,6 +5,7 @@ import Services from "./components/Services.jsx";
 import { About, BeforeAfter, Stats, WhyUs } from "./components/Trust.jsx";
 import { Areas, FAQ, Gallery, Testimonials } from "./components/Showcase.jsx";
 import Contact from "./components/Contact.jsx";
+import ClickSpark from "./bits/ClickSpark.jsx";
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -19,7 +20,7 @@ export default function App() {
   const clearPreselect = useCallback(() => setPreselectService(null), []);
 
   return (
-    <>
+    <ClickSpark sparkColor="#F4B331" sparkSize={12} sparkRadius={22} sparkCount={9} duration={450} style={{ height: "auto" }}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -44,6 +45,6 @@ export default function App() {
 
       <Footer />
       <FloatingActions />
-    </>
+    </ClickSpark>
   );
 }
