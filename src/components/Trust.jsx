@@ -1,0 +1,176 @@
+import { useRef, useState } from "react";
+import Icon from "../icons.jsx";
+import { STATS, WHY_US } from "../data.js";
+import { useCountUp, useInView } from "../hooks.js";
+
+export function WhyUs() {
+  const [ref, inView] = useInView(0.12);
+  return (
+    <section className="section section-alt" id="why" ref={ref}>
+      <div className={`container why-grid reveal ${inView ? "is-in" : ""}`}>
+        <div className="why-intro">
+          <p className="eyebrow">02 — Why Hi-Ampere</p>
+          <h2>
+            Licensed people, <em>honest</em> prices.
+          </h2>
+          <p className="section-sub">
+            We combine licensed expertise, fast response and transparent pricing, so the work is done right the first
+            time.
+          </p>
+          <a className="btn btn-primary" href="#contact">
+            Get your free quote <Icon name="arrow" size={18} />
+          </a>
+        </div>
+        <ol className="why-list">
+          {WHY_US.map((item, i) => (
+            <li key={item.title} style={{ "--d": `${i * 70}ms` }}>
+              <span className="why-num">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function Stat({ target, suffix, label, active }) {
+  const value = useCountUp(target, active);
+  return (
+    <div className="stat">
+      <div className="stat-num">
+        {value.toLocaleString("en-CA")}
+        <span>{suffix}</span>
+      </div>
+      <div className="stat-label">{label}</div>
+    </div>
+  );
+}
+
+export function Stats() {
+  const [ref, inView] = useInView(0.3);
+  return (
+    <section className="stats" ref={ref} aria-label="Company numbers">
+      <div className="container stats-grid">
+        {STATS.map((s) => (
+          <Stat key={s.label} {...s} active={inView} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function About() {
+  const [ref, inView] = useInView(0.12);
+  return (
+    <section id="about" className="section" ref={ref}>
+      <div className={`container about-grid reveal ${inView ? "is-in" : ""}`}>
+        <figure className="about-photo">
+          <img src="/team.jpg" alt="The Hi-Ampere Electrical team" loading="lazy" width="800" height="600" />
+          <figcaption>
+            <strong>5+</strong> years of excellence
+          </figcaption>
+        </figure>
+        <div>
+          <p className="eyebrow">03 — About</p>
+          <h2>
+            Built in Edmonton, <em>trusted</em> across Canada.
+          </h2>
+          <p className="section-sub">
+            Founded in Edmonton in 2021, Hi-Ampere has grown into a respected electrical contractor. The work stays the
+            same: quality workmanship, honest pricing and a focus on safety.
+          </p>
+          <p className="section-sub">
+            Every electrician is fully licensed and ESA-certified. We bring modern equipment and a customer-first
+            approach to every job, from a single outlet to whole commercial systems.
+          </p>
+          <div className="about-points">
+            <div>
+              <Icon name="shield" size={22} />
+              <strong>ESA certified</strong>
+              <span>Every electrician holds valid ESA certification.</span>
+            </div>
+            <div>
+              <Icon name="check" size={22} />
+              <strong>Permit ready</strong>
+              <span>We handle permits and inspections from start to finish.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function BeforeAfter() {
+  const [ref, inView] = useInView(0.2);
+  const [pos, setPos] = useState(50);
+  const dragging = useRef(false);
+  const box = useRef(null);
+
+  const setFromClientX = (clientX) => {
+    const rect = box.current?.getBoundingClientRect();
+    if (!rect) return;
+    const pct = ((clientX - rect.left) / rect.width) * 100;
+    setPos(Math.min(Math.max(pct, 4), 96));
+  };
+
+  const onKey = (e) => {
+    if (e.key === "ArrowLeft") setPos((p) => Math.max(p - 4, 4));
+    if (e.key === "ArrowRight") setPos((p) => Math.min(p + 4, 96));
+  };
+
+  return (
+    <section className="section section-alt" ref={ref}>
+      <div className={`container reveal ${inView ? "is-in" : ""}`}>
+        <header className="section-head">
+          <p className="eyebrow">04 — Transformations</p>
+          <h2>
+            Before &amp; <em>after</em>.
+          </h2>
+          <p className="section-sub">Drag the handle to compare an outdated panel with a modern upgrade.</p>
+        </header>
+
+        <div
+          className="compare"
+          ref={box}
+          onPointerDown={(e) => {
+            dragging.current = true;
+            e.currentTarget.setPointerCapture?.(e.pointerId);
+            setFromClientX(e.clientX);
+          }}
+          onPointerMove={(e) => dragging.current && setFromClientX(e.clientX)}
+          onPointerUp={() => (dragging.current = false)}
+          onPointerCancel={() => (dragging.current = false)}
+        >
+          <div className="compare-side compare-before">
+            <span className="compare-tag">Before</span>
+            <Icon name="panel" size={48} />
+            <strong>Outdated 60A fuse panel</strong>
+          </div>
+          <div className="compare-side compare-after" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
+            <span className="compare-tag compare-tag-right">After</span>
+            <Icon name="bolt" size={48} />
+            <strong>Modern 200A breaker panel</strong>
+          </div>
+          <div className="compare-handle" style={{ left: `${pos}%` }}>
+            <button
+              type="button"
+              role="slider"
+              aria-label="Compare before and after"
+              aria-valuemin={4}
+              aria-valuemax={96}
+              aria-valuenow={Math.round(pos)}
+              onKeyDown={onKey}
+            >
+              <Icon name="arrow" size={18} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
