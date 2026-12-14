@@ -1995,3 +1995,53 @@ h1 em {
     width: 100%;
   }
 }
+
+/* Before / after with photos */
+.compare-side {
+  margin: 0;
+  padding: 0;
+  background: var(--ink);
+}
+.compare-side img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+.compare-before img {
+  filter: sepia(0.25) saturate(0.8) contrast(1.05);
+}
+.compare-side::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(11, 27, 48, 0.75), transparent 45%);
+  pointer-events: none;
+}
+.compare-side figcaption {
+  position: absolute;
+  bottom: 18px;
+  z-index: 1;
+  color: #fff;
+  font-family: var(--display);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: clamp(15px, 2vw, 20px);
+}
+.compare-before figcaption {
+  left: 20px;
+}
+.compare-after figcaption {
+  right: 20px;
+  text-align: right;
+}
+.compare-tag {
+  z-index: 2;
+}
+.compare-before .compare-tag {
+  background: var(--danger);
+  color: #fff;
+}

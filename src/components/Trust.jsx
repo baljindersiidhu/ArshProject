@@ -5,6 +5,11 @@ import { useInView } from "../hooks.js";
 import SpotlightCard from "../bits/SpotlightCard.jsx";
 import CountUp from "../bits/CountUp.jsx";
 
+// Free photos: Unsplash (Eugene Chystiakov), Pexels #257736. Swap for real Hi-Ampere job photos when available.
+const BEFORE_IMG = "https://images.unsplash.com/photo-1761251947512-a293e482919f?auto=format&fit=crop&w=1400&q=75";
+const AFTER_IMG = "https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=1400";
+const ABOUT_IMG = "https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=1200&q=75";
+
 export function WhyUs() {
   const [ref, inView] = useInView(0.12);
   return (
@@ -66,7 +71,7 @@ export function About() {
     <section id="about" className="section" ref={ref}>
       <div className={`container about-grid reveal ${inView ? "is-in" : ""}`}>
         <figure className="about-photo">
-          <img src="/team.jpg" alt="The Hi-Ampere Electrical team" loading="lazy" width="800" height="600" />
+          <img src={ABOUT_IMG} alt="Electrician testing an electrical panel with a multimeter" loading="lazy" width="1200" height="900" />
           <figcaption>
             <strong>5+</strong> years of excellence
           </figcaption>
@@ -143,16 +148,18 @@ export function BeforeAfter() {
           onPointerUp={() => (dragging.current = false)}
           onPointerCancel={() => (dragging.current = false)}
         >
-          <div className="compare-side compare-before">
-            <span className="compare-tag">Before</span>
-            <Icon name="panel" size={48} />
-            <strong>Outdated 60A fuse panel</strong>
-          </div>
-          <div className="compare-side compare-after" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
+          {/* After = full layer underneath, visible to the right of the handle */}
+          <figure className="compare-side compare-after">
+            <img src={AFTER_IMG} alt="Modern breaker panel with neat, labelled wiring" loading="lazy" draggable="false" />
             <span className="compare-tag compare-tag-right">After</span>
-            <Icon name="bolt" size={48} />
-            <strong>Modern 200A breaker panel</strong>
-          </div>
+            <figcaption>Modern 200A breaker panel</figcaption>
+          </figure>
+          {/* Before = top layer, clipped to the left of the handle */}
+          <figure className="compare-side compare-before" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
+            <img src={BEFORE_IMG} alt="Old exposed electrical panel on a cracked wall" loading="lazy" draggable="false" />
+            <span className="compare-tag">Before</span>
+            <figcaption>Outdated, exposed panel</figcaption>
+          </figure>
           <div className="compare-handle" style={{ left: `${pos}%` }}>
             <button
               type="button"
