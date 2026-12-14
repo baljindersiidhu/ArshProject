@@ -1,62 +1,59 @@
 import { useRef, useState } from "react";
 import Icon from "../icons.jsx";
 import { STATS, WHY_US } from "../data.js";
-import { useCountUp, useInView } from "../hooks.js";
+import { useInView } from "../hooks.js";
+import SpotlightCard from "../bits/SpotlightCard.jsx";
+import CountUp from "../bits/CountUp.jsx";
 
 export function WhyUs() {
   const [ref, inView] = useInView(0.12);
   return (
-    <section className="section section-alt" id="why" ref={ref}>
-      <div className={`container why-grid reveal ${inView ? "is-in" : ""}`}>
-        <div className="why-intro">
-          <p className="eyebrow">02 — Why Hi-Ampere</p>
-          <h2>
-            Licensed people, <em>honest</em> prices.
-          </h2>
+    <section className="section section-dark" id="why" ref={ref}>
+      <div className={`container reveal ${inView ? "is-in" : ""}`}>
+        <div className="why-head">
+          <div>
+            <p className="eyebrow eyebrow-on-dark">02 — Why Hi-Ampere</p>
+            <h2>
+              Licensed people, <em>honest</em> prices.
+            </h2>
+          </div>
           <p className="section-sub">
-            We combine licensed expertise, fast response and transparent pricing, so the work is done right the first
-            time.
+            Licensed expertise, fast response and transparent pricing, so the work is done right the first time.
           </p>
-          <a className="btn btn-primary" href="#contact">
-            Get your free quote <Icon name="arrow" size={18} />
-          </a>
         </div>
-        <ol className="why-list">
+        <div className="why-cards">
           {WHY_US.map((item, i) => (
-            <li key={item.title} style={{ "--d": `${i * 70}ms` }}>
+            <SpotlightCard
+              key={item.title}
+              className="why-card"
+              spotlightColor="rgba(244, 179, 49, 0.28)"
+              intensity={0.22}
+              theme="dark"
+              style={{ "--d": `${i * 70}ms` }}
+            >
               <span className="why-num">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
-              </div>
-            </li>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </SpotlightCard>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   );
 }
 
-function Stat({ target, suffix, label, active }) {
-  const value = useCountUp(target, active);
-  return (
-    <div className="stat">
-      <div className="stat-num">
-        {value.toLocaleString("en-CA")}
-        <span>{suffix}</span>
-      </div>
-      <div className="stat-label">{label}</div>
-    </div>
-  );
-}
-
 export function Stats() {
-  const [ref, inView] = useInView(0.3);
   return (
-    <section className="stats" ref={ref} aria-label="Company numbers">
+    <section className="stats" aria-label="Company numbers">
       <div className="container stats-grid">
         {STATS.map((s) => (
-          <Stat key={s.label} {...s} active={inView} />
+          <div className="stat" key={s.label}>
+            <div className="stat-num">
+              <CountUp to={s.target} separator="," duration={2.2} />
+              <span>{s.suffix}</span>
+            </div>
+            <div className="stat-label">{s.label}</div>
+          </div>
         ))}
       </div>
     </section>
